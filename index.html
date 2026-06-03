@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torbogen</title>
+</head>
+
+<body style="text-align:center;font-family:Arial">
+
+<h1>Torbogen Steuerung</h1>
+
+<button onclick="connect()" style="width:250px;height:80px;font-size:25px">
+Verbinden
+</button>
+
+<br><br>
+
+<button onclick="send('1')" style="width:250px;height:120px;font-size:35px">
+Torbogen 1
+</button>
+
+<br><br>
+
+<button onclick="send('2')" style="width:250px;height:120px;font-size:35px">
+Torbogen 2
+</button>
+
+<script>
+let port;
+
+async function connect() {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 9600 });
+    alert("Verbunden");
+}
+
+async function send(data) {
+    const writer = port.writable.getWriter();
+    await writer.write(new TextEncoder().encode(data));
+    writer.releaseLock();
+}
+</script>
+
+</body>
+</html>
